@@ -19,48 +19,137 @@ A concept may later be implemented as an entity, event, relationship, observatio
 
 A **Financial Event** is something that happened or is believed to have happened in a person's financial world.
 
+It answers:
+
+> **What happened?**
+
 Examples:
 
-- purchase,
-- transfer,
-- payment,
-- refund,
-- withdrawal,
-- deposit,
-- loan,
-- gift,
-- reimbursement,
-- investment contribution,
-- asset acquisition,
-- subscription renewal.
+* purchase,
+* transfer,
+* payment,
+* refund,
+* withdrawal,
+* deposit,
+* loan,
+* gift,
+* reimbursement,
+* investment contribution,
+* asset acquisition,
+* subscription renewal.
+
+A Financial Event describes the **meaning or occurrence** in the financial world. It may involve one or more money movements, obligations, assets, or other relationships.
+
+A Financial Event does **not** imply that money necessarily moved at that moment.
 
 A financial event may have many optional dimensions.
 
 ## Money Movement
 
-Represents movement of money or a monetary claim.
+A **Money Movement** describes the flow of money or monetary value between sources and destinations.
+
+It answers:
+
+> **What value moved, from where, to where, and how?**
 
 Potential attributes:
 
-- amount,
-- currency,
-- source account,
-- destination account,
-- payer,
-- payee,
-- payment method,
-- fees,
-- exchange rate,
-- settlement status,
-- timestamp.
+* amount,
+* currency,
+* source account,
+* destination account,
+* payer,
+* payee,
+* payment method,
+* fees,
+* exchange rate,
+* settlement status,
+* timestamp.
 
-A money movement is not automatically a personal expense.
+A Money Movement describes the **flow of value**, not the reason or meaning behind that flow.
+
+For example:
+
+```text
+₹5,000
+User's bank account → Rahul
+```
+
+The movement alone does not tell us whether this was a gift, loan, reimbursement, purchase, or repayment.
+
+A Financial Event may have one or more Money Movements, and some Financial Events may have no Money Movement yet.
 
 ## Transaction
 
-Use **transaction** as a practical term for a recorded financial event or money movement when the context is unambiguous.
+**Transaction** is a practical term for a recorded financial operation.
 
-Avoid treating transaction as the complete semantic model.
+It answers:
+
+> **What financial operation or record are we talking about?**
+
+A transaction often corresponds to a Financial Event and one or more Money Movements, but the terms are not interchangeable.
+
+For example:
+
+```text
+Financial Event:
+User purchased groceries from Blinkit
+
+Money Movement:
+₹2,846
+Credit card → Blinkit
+
+Transaction:
+The ₹2,846 Blinkit transaction recorded by the card/bank
+```
+
+The same Financial Event may have multiple transaction records from different sources, such as a bank feed, credit-card feed, SMS, or merchant receipt.
+
+Therefore, **Transaction should not be treated as the complete semantic model of a financial occurrence**. The underlying event may also involve obligations, ownership, beneficiaries, consumers, allocations, context, intent, and other relationships.
+
+## How Financial Event, Money Movement, and Transaction relate
+
+These concepts describe different aspects of the same financial reality:
+
+```text
+Financial Event
+"What happened?"
+       │
+       ├── may involve ──→ Money Movement
+       │                  "What value moved?"
+       │
+       └── may be recorded as ──→ Transaction
+                                  "What was recorded?"
+```
+
+For example:
+
+```text
+Financial Event
+    Purchase of groceries
+        │
+        ├── Money Movement
+        │   ₹2,846
+        │   Credit card → Blinkit
+        │
+        └── Transaction Record
+            ₹2,846 Blinkit
+            recorded by credit-card provider
+```
+
+These concepts should not be assumed to be one-to-one:
+
+* One Financial Event can involve multiple Money Movements.
+* One Financial Event can produce multiple Transaction Records.
+* A Money Movement does not by itself explain why the money moved.
+* A Transaction Record may not contain enough information to determine the underlying Financial Event.
+* A Financial Event may exist before or without a completed Money Movement.
+
+In short:
+
+> **Financial Event = what happened**
+> **Money Movement = value that moved**
+> **Transaction = how a financial operation was recorded/referred to**
 
 ## Account
 
